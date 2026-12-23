@@ -10,6 +10,9 @@ if(bg){const h=$('.hdr'),set=o=>{h.classList.toggle('menu-open',o);bg.setAttribu
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e))}else $$('.rv').forEach(e=>e.classList.add('in'));
 
+// fotos del destacado
+const th=$('.thumbs');if(th)th.onclick=e=>{const b=e.target.closest('button');if(!b)return;$('.dest .big').src=$('img',b).src;$$('button',th).forEach(x=>x.setAttribute('aria-pressed',x===b))};
+
 // filtros por categoría
 const fb=$('.filt');
 if(fb)fb.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',fb).forEach(x=>x.setAttribute('aria-pressed',x===b));
