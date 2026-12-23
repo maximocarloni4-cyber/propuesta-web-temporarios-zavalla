@@ -1,0 +1,9 @@
+/* Alquileres Temporarios Zavalla: colores y letras. Cambiá acá y cambia toda la web */
+:root{
+  --paper:#F6F8F1; --paper2:#E3EAD6; --field:#FFFFFF;
+  --ink:#26301B; --soft:#4A553C; --muted:#5E6950;
+  --line:#CED8BE; --edge:#828D70;
+  --accent:#7A3E1E; --accent2:#5E2E15; --on:#FFFFFF; --accent-t:#7A3E1E;
+  --disp:'Zilla Slab',Georgia,serif; --sans:'Public Sans',system-ui,sans-serif;
+  --dw:600; --ds:1.05; --ds3:1.05; --ls:-.01em; --r:8px; --rb:999px;
+}
