@@ -44,7 +44,7 @@ if(F){const val=f=>{const t=f.dataset.t;if(t==='uno'||t==='varios')return $$('[a
  const fs=$$('[data-k]',F),by=k=>fs.find(f=>f.dataset.k===k);
  const hoy=new Date();hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset());$$('input[type=date]',F).forEach(i=>i.min=hoy.toISOString().slice(0,10));
  const upd=()=>{fs.forEach(f=>{if(f.dataset.si){const[k,v]=f.dataset.si.split('=');f.hidden=!v.split('|').includes(val(by(k)))}});
-  const o={},ln=[F.dataset.msg];fs.forEach(f=>{if(f.hidden)return;const v=val(f);o[f.dataset.k]=v;if(v)ln.push(f.dataset.n+': '+v);const u=$('output',f);if(u)u.textContent=v});
+  const o={},ln=[F.dataset.msg];fs.forEach(f=>{if(f.hidden)return;const v=val(f);o[f.dataset.k]=f.dataset.b&&JSON.parse(f.dataset.b)[v]||v;if(v)ln.push(f.dataset.n+': '+v);const u=$('output',f);if(u)u.textContent=v});
   const t=ln.join('\n');$('.msg').textContent=t;$('.cfg .enviar').href=wa(t);const V=$('.vis');if(V&&VIS[V.dataset.v])VIS[V.dataset.v](V,o)};
  F.onsubmit=e=>e.preventDefault();F.oninput=upd;
  F.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const f=b.closest('[data-k]');
