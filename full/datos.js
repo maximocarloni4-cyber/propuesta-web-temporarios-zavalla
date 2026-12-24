@@ -6,6 +6,18 @@ window.NEG={
  "tel": "0341156403808",
  "pre": "cabana-",
  "unico": 1,
+ "mano": {
+  "act": [
+   [
+    "#fw",
+    "#fr .to,#fr"
+   ],
+   [
+    ".una .bt",
+    ".pr"
+   ]
+  ]
+ },
  "sumado": "guardada",
  "items": [
   {
