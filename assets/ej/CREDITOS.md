@@ -23,3 +23,4 @@ Son de Unsplash (licencia gratuita, https://unsplash.com/license). Se reemplazan
 - cocina-0.webp: https://images.unsplash.com/photo-1556911220-bff31c812dba
 - cabana-2.webp: https://images.unsplash.com/photo-1587061949409-02df41d5e562
 - terreno-0.webp: https://images.unsplash.com/photo-1500382017468-9049fed747ef
+- carne-1.webp: https://images.unsplash.com/photo-1546833999-b9f581a1996d
