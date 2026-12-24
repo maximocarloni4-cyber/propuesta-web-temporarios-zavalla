@@ -3,7 +3,7 @@ window.F=(()=>{const S=window.NEG,$=(s,c=document)=>c.querySelector(s),$$=(s,c=d
 const lee=k=>{try{return JSON.parse(localStorage.getItem(K+k))||[]}catch(e){return[]}},pone=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
 const by=id=>S.items.find(i=>i.id===id),pesos=n=>'$'+Math.round(n).toLocaleString('es-AR'),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let fav=lee('fav').filter(by),ped=lee('ped2').filter(x=>by(x.id));const oy=[];
-const wa=t=>'https://wa.me/'+S.wa+'?text='+encodeURIComponent(t);
+const wa=t=>'https://wa.me/'+S.wa+'?text='+encodeURIComponent(t.replace(/\n[^\n:•]+: ?(?=\n|$)/g,''));
 const F={S,$,$$,by,pesos,esc,wa,img:k=>k==='foto'?'../assets/foto.webp':'../assets/ej/'+k+'.webp',url:id=>S.pre+id+'.html',
  get fav(){return fav},get ped(){return ped},n:()=>ped.reduce((a,x)=>a+x.q,0),total:()=>ped.reduce((a,x)=>a+x.q*by(x.id).p,0),
  cambio(f){oy.push(f);f()},emite(){pone('fav',fav);pone('ped2',ped);$$('[data-nped]').forEach(e=>{const n=F.n();e.textContent=n;e.classList.toggle('cero',!n)});$$('[data-nfav]').forEach(e=>{e.textContent=fav.length;e.classList.toggle('cero',!fav.length)});$$('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',fav.includes(b.dataset.fav)));oy.forEach(f=>f())},
@@ -14,6 +14,7 @@ const F={S,$,$$,by,pesos,esc,wa,img:k=>k==='foto'?'../assets/foto.webp':'../asse
  val:g=>{const b=$('[aria-pressed=true]',g);return b?b.dataset.v??b.textContent.trim():''},
  rango(i,f){const u=()=>{i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%');f(+i.value)};i.addEventListener('input',u);u()},
  dias(n,cerrado=[]){const r=[];for(let d=new Date();r.length<n;d.setDate(d.getDate()+1))if(!cerrado.includes(d.getDay())&&!/^(25-12|1-1)$/.test(d.getDate()+'-'+(d.getMonth()+1)))r.push(new Date(d));return r},
+ iso:(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
  fecha:d=>d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})};
 document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ir]');if(!t)return;const d=t.dataset;
  const g=t.closest('[data-g]');if(g&&t.hasAttribute('aria-pressed')){if(g.dataset.g==='varios')t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');else $$('[aria-pressed]',g).forEach(x=>x.setAttribute('aria-pressed',x===t));g.dispatchEvent(new CustomEvent('elige',{bubbles:true,detail:t.dataset.v??t.textContent.trim()}))}

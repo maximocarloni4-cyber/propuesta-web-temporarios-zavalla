@@ -199,3 +199,4 @@ details p{margin-top:10px;color:var(--soft)}
 .why{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}.why p{color:var(--soft);margin-top:6px}
 .info4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.info4 section{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--field)}.info4 p{margin-top:8px;font-size:.97rem;color:var(--soft)}
 @media(max-width:960px){.dest{grid-template-columns:1fr}.why,.info4{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why,.info4{grid-template-columns:1fr}}
+@media(max-width:860px){.ftr a,.dir a[href^="tel:"],a[href^="tel:"]:not(.btn){display:inline-block;padding:6px 0}}
